@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saarthi — Dashboard</title>
+  <style>
+    /* --- Saarthi Dashboard (Purple–White Theme) --- */
+    :root {
+      --purple-dark: #2b0055;
+      --purple-light: #a78bfa;
+      --purple-accent: #9b5cf6;
+      --bg-glass: rgba(255,255,255,0.08);
+      --text-light: #f5eaff;
+      --muted: #d1c1f3;
+      --radius: 16px;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(150deg, var(--purple-dark), #180026);
+      color: var(--text-light);
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .dash-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 48px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    }
+
+    .dash-header img {
+      height: 44px;
+      border-radius: 8px;
+    }
+
+    .dash-header h2 {
+      margin: 0;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .user-chip {
+      background: var(--bg-glass);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Layout */
+    .dashboard-container {
+      display: flex;
+      gap: 22px;
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 0 24px;
+      flex: 1;
+    }
+
+    .sidebar {
+      width: 240px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 0 30px rgba(0,0,0,0.3);
+    }
+
+    .side-link {
+      text-decoration: none;
+      color: var(--muted);
+      padding: 10px;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+
+    .side-link:hover, .side-link.active {
+      background: linear-gradient(90deg, var(--purple-accent), var(--purple-light));
+      color: #fff;
+    }
+
+    .main-content {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.06);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 14px;
+      color: #fff;
+    }
+
+    /* Task Section */
+    .task-list {
+      list-style: none;
+      padding: 0;
+      max-height: 180px;
+      overflow-y: auto;
+    }
+
+    .task-list li {
+      background: rgba(255,255,255,0.08);
+      padding: 8px 10px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    .task-add {
+      display: flex;
+      margin-top: 12px;
+      gap: 8px;
+    }
+
+    .task-add input {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+    }
+
+    .task-add button {
+      background: linear-gradient(90deg, var(--purple-accent), var(--purple-light));
+      border: none;
+      color: #fff;
+      border-radius: 10px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .task-add button:hover {
+      opacity: 0.8;
+    }
+
+    /* Timer */
+    .timer-display {
+      text-align: center;
+      font-size: 2.6rem;
+      font-weight: 700;
+      margin: 10px 0;
+    }
+
+    .timer-controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .timer-controls button {
+      background: var(--bg-glass);
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .timer-controls button:hover {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+    }
+
+    /* Chat */
+    .chat-window {
+      background: rgba(255,255,255,0.06);
+      border-radius: 12px;
+      height: 220px;
+      padding: 10px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .user-bubble, .bot-bubble {
+      max-width: 80%;
+      padding: 8px 10px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+    }
+
+    .user-bubble {
+      align-self: flex-end;
+      background: linear-gradient(90deg, var(--purple-accent), var(--purple-light));
+      color: #fff;
+    }
+
+    .bot-bubble {
+      align-self: flex-start;
+      background: rgba(255,255,255,0.1);
+      color: var(--muted);
+    }
+
+    .chat-controls {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .chat-controls input {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+    }
+
+    .chat-controls button {
+      background: linear-gradient(90deg, var(--purple-accent), var(--purple-light));
+      border: none;
+      padding: 10px 16px;
+      color: #fff;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    /* Responsive */
+    @media(max-width:900px) {
+      .dashboard-container {
+        flex-direction: column;
+      }
+      .main-content {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="dash-header">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <img src="images/logo.jpg" alt="Saarthi Logo">
+      <h2>Saarthi Dashboard</h2>
+    </div>
+    <div class="user-chip">Welcome, <b>Student</b></div>
+  </header>
+
+  <div class="dashboard-container">
+    <nav class="sidebar">
+      <a href="#" class="side-link active">Overview</a>
+      <a href="#" class="side-link">Tasks</a>
+      <a href="#" class="side-link">Timer</a>
+      <!-- <a href="#" class="side-link">Chatbot</a> -->
+      <a href="#" class="side-link">Settings</a>
+      <a href="index.html" class="side-link">Log out</a>
+    </nav>
+
+    <main class="main-content">
+      <!-- Tasks -->
+      <div class="card">
+        <h3>Today's Tasks</h3>
+        <ul class="task-list" id="taskList">
+          <li>Complete math assignment</li>
+          <li>Read chapter 3 of physics</li>
+        </ul>
+        <div class="task-add">
+          <input type="text" id="taskInput" placeholder="Add new task...">
+          <button onclick="addTask()">Add</button>
+        </div>
+      </div>
+
+      <!-- Timer -->
+      <div class="card">
+        <h3>Focus Timer</h3>
+        <div class="timer-display" id="timer">25:00</div>
+        <div class="timer-controls">
+          <button onclick="startTimer()">Start</button>
+          <button onclick="resetTimer()">Reset</button>
+        </div>
+      </div>
+
+     <!-- Chatbot
+      <div class="card" style="grid-column:1/3;">
+        <h3>Study Assistant</h3>
+        <div class="chat-window" id="chatWindow">
+          <div class="bot-bubble">👋 Hi! I'm Saarthi. How can I help you study today?</div>
+        </div>
+        <div class="chat-controls">
+          <input type="text" id="chatInput" placeholder="Type a message...">
+          <button onclick="sendMessage()">Send</button>
+        </div>
+      </div>
+    </main>
+  </div> -->
+
+  <script>
+    // Task Function
+    function addTask() {
+      const input = document.getElementById("taskInput");
+      const list = document.getElementById("taskList");
+      if (input.value.trim() !== "") {
+        const li = document.createElement("li");
+        li.textContent = input.value;
+        list.appendChild(li);
+        input.value = "";
+      }
+    }
+
+    // Timer
+    let time = 25 * 60;
+    let timerInterval;
+
+    function updateTimerDisplay() {
+      const minutes = Math.floor(time / 60);
+      const seconds = time % 60;
+      document.getElementById("timer").textContent =
+        `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+    }
+
+    function startTimer() {
+      if (timerInterval) return;
+      timerInterval = setInterval(() => {
+        if (time > 0) {
+          time--;
+          updateTimerDisplay();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          alert("Time’s up! Great work 🎯");
+        }
+      }, 1000);
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      time = 25 * 60;
+      updateTimerDisplay();
+    }
+
+    // Chatbot (Basic)
+    function sendMessage() {
+      const chatInput = document.getElementById("chatInput");
+      const chatWindow = document.getElementById("chatWindow");
+      const message = chatInput.value.trim();
+      if (message === "") return;
+      const userBubble = document.createElement("div");
+      userBubble.className = "user-bubble";
+      userBubble.textContent = message;
+      chatWindow.appendChild(userBubble);
+      chatInput.value = "";
+
+      setTimeout(() => {
+        const botBubble = document.createElement("div");
+        botBubble.className = "bot-bubble";
+        botBubble.textContent = "I’ll help you with that! Try breaking it into smaller study goals. 📘";
+        chatWindow.appendChild(botBubble);
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
